@@ -1,0 +1,15 @@
+<?php
+
+$where_form_is="http://".$_SERVER['SERVER_NAME'].strrev(strstr(strrev($_SERVER['PHP_SELF']),"/"));
+
+include("config.inc.php");
+$link = mysql_connect($db_host,$db_user,$db_pass);
+if(!$link) die ('Could not connect to database: '.mysql_error());
+mysql_select_db($db_name,$link);
+$query = "INSERT into `".$db_table."` (name,admno,rollno,branch,batch,semester,category,credit_date,credits,hostlier,hostel_dues,scst,present_address,present_phone,permanent_address,parent_phone) VALUES ('" . $_POST['name'] . "','" . $_POST['admno'] . "','" . $_POST['rollno'] . "','" . $_POST['branch'] . "','" . $_POST['batch'] . "','" . $_POST['semester'] . "','" . $_POST['category'] . "','" . $_POST['credit_date'] . "','" . $_POST['credits'] . "','" . $_POST['hostlier'] . "','" . $_POST['hostel_dues'] . "','" . $_POST['scst'] . "','" . $_POST["present_address"] . "','" . $_POST['present_phone'] . "','" . $_POST["permanent_address"] . "','" . $_POST['parent_phone'] . "')";
+mysql_query($query);
+mysql_close($link);
+
+include("confirm.html");
+
+?>

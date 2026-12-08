@@ -1,0 +1,10 @@
+for line in `cat columns`
+  do
+    old=`echo $line |cut -d"|" -f1`
+    new=`echo $line |cut -d"|" -f2`
+
+    sed  -i 's/'$old'\b/'$new'/g' form.html install.php processor.php
+
+#sed  -i 's/'$old'\b/'$new'/g' temp
+    
+done

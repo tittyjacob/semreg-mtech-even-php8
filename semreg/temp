@@ -1,0 +1,25 @@
+#<?
+
+#echo "sdf";
+#include 'opendb.php';
+#$adno=$_POST['admno'];
+#$semest=array("3"=>"III","5"=>"V","7"=>"VII");
+#$qry="select * from registration where admno='$adno'"; 
+#$qry="select * from registration where admno='123/11'"; 
+#$st=mysql_query($qry) ;
+#if(mysql_num_rows($st)==0) die("Sorry!! Check Your Admission Number ");
+#                $rs=mysql_fetch_row($st);
+#                $nam=$rs[1];
+#                $adn=$rs[2];
+#                $roll=$rs[3];
+#                $br=$rs[4];
+#                $batch=$rs[5];
+#                $sem=$rs[6];
+#                $cat=$rs[7];
+#                $crdate=$rs[8];
+#                $crdts=$rs[9];
+#                echo $nam,$adn,$roll,$br;
+#               $conn = mysql_close($conn);
+
+#
+?>

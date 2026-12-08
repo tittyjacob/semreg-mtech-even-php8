@@ -1,0 +1,34 @@
+<?php
+
+echo "hi";                
+
+            include("connect.php");
+            db_connect();
+            $admno=$_POST["admno"];
+            $q="select * from `registration` where admno='$admno' ";
+                              //echo $q;
+            $rs=mysql_query($q);
+                               
+                               
+            if(mysql_num_rows($rs)==0)
+                               { ?>
+                               <div align="center">
+                               <br>
+                               <br>
+                               <br>
+                               <br>
+                               <script>
+                                       alert("You have not Applied for Semester Registration");
+                                               window.location.assign("../index.html")
+                                               </script>
+                                               </div>
+                                               
+                                               <?php
+                                               
+                                               
+                                               }
+                                               else
+                                               {
+                                                       $r=mysql_fetch_row($rs);
+                                                          ?>
+
